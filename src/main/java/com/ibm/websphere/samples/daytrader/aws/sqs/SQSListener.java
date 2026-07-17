@@ -53,7 +53,7 @@ public class SQSListener implements ServletContextListener {
     public void contextInitialized(ServletContextEvent sce) {
         this.sqsClient = SqsClient.builder()
                 .region(Region.of(awsRegion))
-                .credentialsProvider(StaticCredentialsProvider.create(ProfileCredentialsProvider.create().resolveCredentials()))
+                .credentialsProvider(StaticCredentialsProvider.create(DefaultCredentialsProvider.create().resolveCredentials()))
                 .build();
 
         startListening();

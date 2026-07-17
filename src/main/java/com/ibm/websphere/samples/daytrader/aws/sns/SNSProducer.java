@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import com.google.gson.Gson;
 import com.ibm.websphere.samples.daytrader.util.Log;
-import software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.sns.SnsClient;
@@ -33,7 +33,7 @@ public class SNSProducer {
     	Log.error("SNSARN "+snsARN);
     	if(this.snsClient==null) {
     		this.snsClient = SnsClient.builder().region(Region.of(awsRegion))
-                    .credentialsProvider(StaticCredentialsProvider.create(ProfileCredentialsProvider.create().resolveCredentials()))
+                    .credentialsProvider(StaticCredentialsProvider.create(DefaultCredentialsProvider.create().resolveCredentials()))
                     .build();
     	}
     	Gson gson = new Gson();
